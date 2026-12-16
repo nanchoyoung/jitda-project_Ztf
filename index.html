@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f1e6" />
+    <meta name="description" content="금산약초고등학교에서 다섯 약초 친구와 함께 금산의 봄을 걸어보세요." />
+    <title>금산약초고등학교 · 금산의 봄을 걷다</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/features.css" />
+    <link rel="stylesheet" href="/chat.css" />
+  </head>
+  <body>
+    <main id="entryScreen" class="screen entry-screen" aria-labelledby="entryTitle">
+      <div class="entry-art">
+        <img class="entry-photo" src="/public/assets/entry-background.png" alt="" fetchpriority="high" />
+        <h1 id="entryTitle" class="entry-welcome">환영합니다</h1>
+        <button class="entry-store-hitbox" type="button" data-action="open-store" aria-label="매점 열기">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m13 6 3-3 2 5M11 10h14l-2 17H13L11 10Z" fill="#FF8C52" stroke="#713D24" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 15h12M18 8V5" stroke="#FFF6D7" stroke-width="2.4" stroke-linecap="round"/><path d="M8 12 5 10m22 2 2-2" stroke="#FFF6A3" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span>매점</span>
+        </button>
+        <button class="entry-enter-hitbox" type="button" data-action="enter-school" aria-label="클릭하여 입학하기"><span>클릭하여 입학하기</span></button>
+        <header class="entry-header" aria-label="입장 화면 설정">
+          <button class="reset-button" type="button" data-action="reset-progress" aria-label="모든 진행 상황을 지우고 처음으로 돌아가기" title="모든 진행 상황을 처음으로 되돌리기">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4.9 9a7.5 7.5 0 0 1 12.7-2L20 12M4 17v-5h5m10.1 3a7.5 7.5 0 0 1-12.7 2L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>리셋</span>
+          </button>
+          <button class="sound-toggle sound-toggle--light" type="button" data-action="toggle-sound" aria-label="소리 켜기" aria-pressed="true"><span class="sound-toggle__icon" aria-hidden="true">♪</span><span class="sound-toggle__label">소리 켬</span></button>
+        </header>
+      </div>
+      <div class="cloud-wipe" aria-hidden="true"></div>
+    </main>
+
+    <main id="campusScreen" class="screen campus-screen" aria-labelledby="campusTitle" hidden>
+      <header class="site-header">
+        <div class="site-header__brand">
+          <button class="brand-button" type="button" data-action="home" aria-label="처음 화면으로 돌아가기">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 32V18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 22C13 22 9 18 9 12c7 0 11 3 11 10Z" fill="currentColor"/><path d="M21 19c1-7 5-10 11-9 0 6-3 10-11 9Z" fill="currentColor" opacity=".72"/><path d="M14 32h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+            <span class="brand-copy"><span class="brand-copy__en">GEUMSAN HERBAL HIGH SCHOOL</span><span class="brand-copy__ko">금산약초고등학교</span></span>
+          </button>
+        </div>
+        <div class="site-header__actions"><button class="text-link" type="button" data-action="home">교문으로</button><button class="stampbook-button" id="stampBookButton" type="button" data-action="open-stampbook" aria-label="스탬프 수첩 열기 · 0 / 5개 완료"><span class="stampbook-button__seal" aria-hidden="true">✦</span><span>스탬프 <b id="stampHeaderCount">0 / 5</b></span></button><button class="store-pill" type="button" data-action="open-store"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5h16l-1.2 11H5.2L4 8.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 9V6.6a3.5 3.5 0 0 1 7 0V9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>매점</span><span class="store-pill__arrow" aria-hidden="true">↗</span></button><button class="sound-toggle" type="button" data-action="toggle-sound" aria-label="소리 켜기" aria-pressed="true"><span class="sound-toggle__icon" aria-hidden="true">♪</span><span class="sound-toggle__label">소리 켬</span></button></div>
+      </header>
+
+      <div class="campus-content">
+        <section class="campus-intro">
+          <div><p class="eyebrow"><span></span> OUR HERBAL HIGH SCHOOL · GEUMSAN</p><h1 id="campusTitle">금산 약초와 함께 걷는<br /><em>봄날의 캠퍼스</em></h1><p class="campus-intro__description">다섯 친구의 부스를 차례로 둘러보며 금산의 새로운 매력을 만나보세요.</p></div>
+          <div class="campus-seal" aria-label="다섯 개의 약초 체험 부스"><b>05</b><span>HERB<br />STOPS</span></div>
+        </section>
+
+        <div class="campus-grid">
+          <section class="map-panel" aria-labelledby="mapTitle">
+            <h2 class="map-accessible-title" id="mapTitle" tabindex="-1">교내 안내도 · 부스 선택</h2>
+            <div class="campus-map" id="campusMap">
+              <img class="map-drawing" src="/public/assets/campus-map-trimmed.png?v=2" alt="금산약초고등학교 학교 안내도. 운동장, 과학실, 독서실, 음악실, 강당과 정문 위치 및 탐방 경로가 표시되어 있습니다." decoding="async" />
+              <button class="map-hotspot hotspot-danggwi" type="button" data-booth="danggwi" aria-label="당귀 부스 · 독서실"></button>
+              <button class="map-hotspot hotspot-hwanggi" type="button" data-booth="hwanggi" aria-label="황기 부스 · 강당"></button>
+              <button class="map-hotspot hotspot-jihwang" type="button" data-booth="jihwang" aria-label="지황 부스 · 음악실"></button>
+              <button class="map-hotspot hotspot-omija" type="button" data-booth="omija" aria-label="오미자 부스 · 운동장"></button>
+              <button class="map-hotspot hotspot-gugija" type="button" data-booth="gugija" aria-label="구기자 부스 · 과학실"></button>
+            </div>
+          </section>
+
+          <aside class="campus-aside">
+            <section class="route-card" aria-labelledby="routeTitle"><div class="route-card__heading"><div><p class="panel-overline">YOUR WALK</p><h2 id="routeTitle">오늘의 탐방 순서</h2></div><span class="route-progress"><b id="completedRouteCount">0</b> <i>/</i> 5</span></div>
+              <ol class="route-list">
+                <li><button type="button" data-booth="danggwi"><span class="route-number">01</span><span class="route-details"><b>당귀</b><small>독서실 · 약초 취향테스트</small></span><span class="route-status">준비 중</span></button></li>
+                <li><button type="button" data-booth="hwanggi"><span class="route-number">02</span><span class="route-details"><b>황기</b><small>강당 · 약초 자기소개서</small></span><span class="route-status">준비 중</span></button></li>
+                <li><button type="button" data-booth="jihwang"><span class="route-number">03</span><span class="route-details"><b>지황</b><small>음악실 · 틀린 그림 찾기</small></span><span class="route-status">준비 중</span></button></li>
+                <li><button type="button" data-booth="omija"><span class="route-number">04</span><span class="route-details"><b>오미자</b><small>운동장 · 약초 빨리뽑기</small></span><span class="route-status">준비 중</span></button></li>
+                <li><button type="button" data-booth="gugija"><span class="route-number">05</span><span class="route-details"><b>구기자</b><small>과학실 · 약초 퀴즈</small></span><span class="route-status">준비 중</span></button></li>
+              </ol><p class="route-note" id="routeNote"><span aria-hidden="true">✦</span> 03 지황 부스에서 무작위 그림 한 장의 다른 곳 7개를 찾아보세요.</p>
+            </section>
+            <article class="guide-card"><div class="guide-card__copy"><span class="guide-badge"><i></i> STUDENT COUNCIL</span><h2>안녕, 나는<br />학생회장 인삼이!</h2><p>금산약초고등학교에 온 걸 환영해요. 지도에서 다섯 친구를 만나봐요.</p><button class="guide-link" type="button" data-action="open-guide">인삼이 안내 다시 보기 <span aria-hidden="true">→</span></button></div><img src="/public/assets/herbs/ginseng.png" alt="학생회장 완장을 찬 인삼 캐릭터" /></article>
+          </aside>
+        </div>
+        <footer class="campus-footer"><span>금산약초고등학교 <i>·</i> 금산</span><button class="club-status-link" type="button" data-action="open-club-status">동아리 현황 보기 →</button><span>금산의 봄을 걷다</span></footer>
+      </div>
+    </main>
+
+    <main id="storeScreen" class="screen store-screen shop-screen" aria-label="금산약초고 매점" hidden>
+      <iframe id="shopExperienceFrame" class="shop-experience-frame" src="/public/yakchogo-shop.html" title="금산약초고 매점" loading="lazy"></iframe>
+    </main>
+
+    <main id="experienceScreen" class="screen experience-screen" aria-labelledby="experienceTitle" hidden>
+      <header class="experience-header"><button class="experience-back" type="button" data-action="back-to-map"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>학교 지도</span></button><div id="experienceHeader" class="experience-header__title">약초 부스</div><button class="sound-toggle" type="button" data-action="toggle-sound" aria-label="소리 켜기" aria-pressed="true"><span class="sound-toggle__icon" aria-hidden="true">♪</span><span class="sound-toggle__label">소리 켬</span></button></header>
+      <div class="experience-content" id="experienceContent"></div>
+    </main>
+
+    <div id="guideDialog" class="dialog-backdrop" role="presentation" hidden>
+      <section class="dialog-card dialog-card--guide" role="dialog" aria-modal="true" aria-labelledby="guideDialogTitle" aria-describedby="guideDialogText">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="안내 닫기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <img id="guideWelcomeImage" class="guide-welcome-image" src="/public/assets/insam-guide-01.png" alt="학생회장 인삼 안내 01/03: 어서 와, 금산약초고등학교에 온 걸 환영해! 나는 학생회장 인삼이야." decoding="async" />
+        <div class="dialog-art dialog-art--guide"><img class="dialog-art__backdrop" src="/public/assets/school.png" alt="" aria-hidden="true" decoding="async"/><span class="dialog-art__orbit" aria-hidden="true"></span><img class="dialog-art__character" src="/public/assets/herbs/ginseng.png" alt="학생회장 완장을 찬 인삼 캐릭터"/></div>
+        <div class="dialog-copy dialog-copy--guide"><p class="dialog-overline" id="guideDialogOverline">A NOTE FROM THE PRESIDENT · 01 / 03</p><h2 id="guideDialogTitle">금산약초고등학교에<br /><em>잘 왔어요!</em></h2><button class="dialogue-bubble dialogue-bubble--button" id="guideDialogueButton" type="button" data-action="next-guide" aria-label="대화 넘기기" style="--dialogue-box:rgba(47,74,58,.7);--dialogue-tag:#2F4A3A;--dialogue-tag-text:#FFFAF0;--dialogue-ink:#FFFAF0"><span class="dialogue-nameplate">학생회장 인삼</span><span id="guideDialogText" class="dialogue-bubble__text" data-dialogue-text aria-live="polite">나는 학생회장 인삼이야. 금산약초고등학교에 온 걸 환영해!</span><span id="guideDialogNext" class="dialogue-bubble__next" data-dialogue-next hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 18 12 7 20z"/></svg></span></button><div class="dialog-steps"><span>취향 찾기</span><i></i><span>약초 배우기</span><i></i><span>퀴즈와 놀이</span></div></div>
+      </section>
+    </div>
+
+    <div id="boothDialog" class="dialog-backdrop" role="presentation" hidden>
+      <section class="dialog-card dialog-card--booth" role="dialog" aria-modal="true" aria-labelledby="boothDialogTitle" aria-describedby="boothDialogText">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="부스 안내 닫기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <div class="dialog-art dialog-art--booth"><span class="booth-number-large" id="boothNumberLarge">01</span><img id="boothDialogImage" src="/public/assets/herbs/angelica.png" alt="당귀 캐릭터"/></div>
+        <div class="dialog-copy"><p class="dialog-overline" id="boothDialogOverline">FIRST STOP · 당귀</p><h2 id="boothDialogTitle">나랑 닮은<br /><em>금산 약초는?</em></h2><p id="boothDialogText">15개의 질문으로 나와 닮은 약초를 찾아보는 취향 테스트를 준비하고 있어요.</p><span class="coming-soon-label" id="boothComingSoon"><i></i> 체험 콘텐츠 준비 중</span><button class="dialog-primary" id="boothDialogGameAction" type="button" data-action="start-spot-game" hidden>틀린 그림 찾기 시작 <span aria-hidden="true">→</span></button><button class="dialog-primary" id="boothDialogCloseAction" type="button" data-action="close-booth">지도에서 순서 확인 <span aria-hidden="true">→</span></button></div>
+      </section>
+    </div>
+
+    <main id="spotGameScreen" class="screen spot-game-screen" aria-labelledby="spotGameTitle" hidden>
+      <section class="spot-game-wrap">
+        <header class="spot-game-header">
+          <button class="spot-game-back" type="button" data-action="leave-spot-game" aria-label="지도 보기">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <div class="spot-game-heading"><h1 id="spotGameTitle">우리는 약초 친구들</h1><p class="spot-game-count" id="spotGameCount"></p></div>
+          <button id="spotGameSound" type="button" aria-pressed="true">소리 켬</button>
+          <button id="spotGameHint" type="button">힌트</button>
+          <button id="spotGameReplay" class="spot-game-primary" type="button" hidden>다음</button>
+        </header>
+        <div class="spot-game-boards">
+          <div class="spot-game-board"><img id="spotGameImgA" alt="학교 앞에 모인 약초 친구들, 원본 그림" draggable="false" /><span class="spot-game-tag">A</span></div>
+          <div class="spot-game-board"><img id="spotGameImgB" alt="같은 장면에서 일곱 곳이 달라진 그림" draggable="false" /><span class="spot-game-tag">B</span></div>
+        </div>
+        <div class="spot-game-talk"><img id="spotGameFace" alt="지황" /><div class="spot-game-speech" style="--dialogue-box:rgba(59,47,47,.7);--dialogue-tag:#3B2F2F;--dialogue-tag-text:#FFFAF0;--dialogue-ink:#FFFAF0"><span class="dialogue-nameplate">지황</span><p id="spotGameSay" class="dialogue-bubble__text" data-dialogue-text aria-live="polite"></p><span id="spotGameDialogueNext" class="dialogue-bubble__next" data-dialogue-next hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 18 12 7 20z"/></svg></span></div></div>
+      </section>
+    </main>
+
+    <dialog id="spotGameEnd" class="spot-game-end" aria-labelledby="spotGameEndTitle">
+      <img id="spotGameGroup" alt="교문 앞에 모인 약초 친구들" />
+      <div class="spot-game-end__inner"><div class="spot-game-end__message"><h2 id="spotGameEndTitle">다 찾았다!</h2><p id="spotGameResult"></p></div>
+        <div class="spot-game-end__buttons"><button id="spotGameMap" type="button" hidden>다음 부스로</button></div>
+      </div>
+    </dialog>
+
+    <div id="stampBookDialog" class="dialog-backdrop stampbook-backdrop" role="presentation" hidden><section class="stampbook-dialog" role="dialog" aria-modal="true" aria-labelledby="stampBookTitle"><button class="dialog-close" type="button" data-action="close-stampbook" aria-label="스탬프 수첩 닫기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><p class="dialog-overline">GEUMSAN HERBAL HIGH SCHOOL JOURNEY</p><h2 id="stampBookTitle">스탬프 수첩</h2><p class="stampbook-summary" id="stampBookSummary">다섯 부스를 둘러보고 스탬프를 모아 보세요.</p><div class="stampbook-route" id="stampBookRoute"></div><button class="dialog-primary" type="button" id="stampBookAction" data-action="continue-tour">다음 부스로 가기 <span aria-hidden="true">→</span></button></section></div>
+    <div id="characterDialog" class="dialog-backdrop" role="presentation" hidden>
+      <section class="character-dialog" role="dialog" aria-modal="true" aria-labelledby="characterDialogTitle" aria-describedby="herbChatHint">
+        <button class="dialog-close" type="button" data-action="close-character" aria-label="채팅 닫기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <header class="herb-chat-header">
+          <div><p class="dialog-overline" id="characterDialogClub"></p><h2 id="characterDialogTitle">약초 친구에게 물어봐요</h2></div>
+          <span class="herb-chat-status"><i aria-hidden="true"></i> 약초 안내 채팅</span>
+        </header>
+        <p class="herb-chat-hint" id="herbChatHint">궁금한 약초의 생김새, 맛, 즐기는 방법을 물어보세요.</p>
+        <div class="herb-chat-messages" id="herbChatMessages" role="log" aria-live="polite" aria-relevant="additions" aria-label="약초 친구와의 대화" tabindex="0"></div>
+        <form class="herb-chat-composer" id="herbChatForm">
+          <label class="visually-hidden" for="herbChatInput">메시지 입력</label>
+          <div class="herb-chat-composer__field">
+            <textarea id="herbChatInput" name="message" rows="2" maxlength="1000" placeholder="예: 당귀는 어떤 향이 나?" required></textarea>
+            <button class="herb-chat-send" id="herbChatSend" type="submit" aria-label="메시지 보내기"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="herb-chat-composer__footer"><span>Enter로 전송 · Shift + Enter로 줄 바꿈</span><span id="herbChatCount">0 / 1000</span></div>
+        </form>
+      </section>
+    </div>
+    <div id="sharedToast" class="shared-toast" role="status" aria-live="polite" hidden></div>
+    <script src="/data.js" defer></script>
+    <script src="/dialogue-ui.js" defer></script>
+    <script src="/app.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+    <script src="/club-database.js" defer></script>
+    <script src="/app-core.js?v=herb-chat" defer></script>
+    <script src="/app-experiences.js" defer></script>
+  </body>
+</html>
